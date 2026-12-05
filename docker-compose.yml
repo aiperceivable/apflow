@@ -1,0 +1,32 @@
+# apflow Docker Compose
+#
+# Standalone (default — SQLite storage):
+#   docker compose up -d
+#
+# With PostgreSQL storage:
+#   APFLOW_DATABASE_URL=postgresql+asyncpg://user:pass@db-host/apflow \
+#   docker compose up -d
+#
+# Distributed workers are started with `apflow worker`, not this standalone
+# service command.
+#
+services:
+  apflow:
+    container_name: ${APFLOW_CONTAINER_NAME:-apflow}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${APFLOW_API_PORT:-8000}:8000"
+    volumes:
+      - apflow-data:/app/.data
+    environment:
+      - APFLOW_LOG_LEVEL=${APFLOW_LOG_LEVEL:-INFO}
+      - APFLOW_DATABASE_URL=${APFLOW_DATABASE_URL:-}
+      # LLM keys
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+    restart: unless-stopped
+
+volumes:
+  apflow-data:

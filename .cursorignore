@@ -1,0 +1,14 @@
+# Environment variables (sensitive data)
+.env
+
+
+# Secrets
+secrets/
+*.pem
+*.key
+
+.data/
+
+.claude/
+CLAUDE.md
+.github/

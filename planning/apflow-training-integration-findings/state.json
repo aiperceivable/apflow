@@ -1,0 +1,291 @@
+{
+  "feature": "apflow-training-integration-findings",
+  "created": "2026-10-24T00:57:06.148128+00:00",
+  "updated": "2026-10-24T10:32:47.869122+00:00",
+  "status": "completed",
+  "execution_order": [
+    "core-invariants",
+    "bootstrap-identity",
+    "outbound-readiness",
+    "idempotent-submission",
+    "durable-dispatch",
+    "retry-errors",
+    "scope-budget"
+  ],
+  "progress": {
+    "total_tasks": 7,
+    "completed": 7,
+    "in_progress": 0,
+    "pending": 0,
+    "skipped": 0,
+    "blocked": 0
+  },
+  "tasks": [
+    {
+      "id": "core-invariants",
+      "file": "tasks/core-invariants.md",
+      "title": "Reference results, archives, and actual cancellation",
+      "dependencies": [],
+      "estimated_hours": 8,
+      "status": "completed",
+      "started_at": "2026-10-24T00:57:06.148128+00:00",
+      "completed_at": "2026-10-24T03:16:36Z",
+      "assignee": "implementation-team",
+      "commits": []
+    },
+    {
+      "id": "bootstrap-identity",
+      "file": "tasks/bootstrap-identity.md",
+      "title": "Bootstrap, identity boundaries, and dependency contract",
+      "dependencies": [],
+      "estimated_hours": 8,
+      "status": "completed",
+      "started_at": "2026-10-24T00:57:06.148128+00:00",
+      "completed_at": "2026-10-24T01:39:57.714368+00:00",
+      "assignee": "implementation-team",
+      "commits": []
+    },
+    {
+      "id": "outbound-readiness",
+      "file": "tasks/outbound-readiness.md",
+      "title": "Target policy, credential references, and readiness",
+      "dependencies": [],
+      "estimated_hours": 8,
+      "status": "completed",
+      "started_at": "2026-10-24T00:57:06.148128+00:00",
+      "completed_at": "2026-10-24T01:39:57.714368+00:00",
+      "assignee": "implementation-team",
+      "commits": []
+    },
+    {
+      "id": "idempotent-submission",
+      "file": "tasks/idempotent-submission.md",
+      "title": "Atomic idempotent task submission",
+      "dependencies": [
+        "bootstrap-identity"
+      ],
+      "estimated_hours": 6,
+      "status": "completed",
+      "started_at": "2026-10-24T00:57:06.148128+00:00",
+      "completed_at": "2026-10-24T01:39:57.714368+00:00",
+      "assignee": "implementation-team",
+      "commits": []
+    },
+    {
+      "id": "durable-dispatch",
+      "file": "tasks/durable-dispatch.md",
+      "title": "Persistent detached dispatch and recovery",
+      "dependencies": [
+        "core-invariants",
+        "bootstrap-identity",
+        "idempotent-submission"
+      ],
+      "estimated_hours": 10,
+      "status": "completed",
+      "started_at": "2026-10-24T00:57:06.148128+00:00",
+      "completed_at": "2026-10-24T03:16:36Z",
+      "assignee": "implementation-team",
+      "commits": []
+    },
+    {
+      "id": "retry-errors",
+      "file": "tasks/retry-errors.md",
+      "title": "Retry classification and structured errors",
+      "dependencies": [
+        "core-invariants"
+      ],
+      "estimated_hours": 6,
+      "status": "completed",
+      "started_at": "2026-10-24T00:57:06.148128+00:00",
+      "completed_at": "2026-10-24T03:16:36Z",
+      "assignee": "implementation-team",
+      "commits": []
+    },
+    {
+      "id": "scope-budget",
+      "file": "tasks/scope-budget.md",
+      "title": "Scope reservations and failed usage accounting",
+      "dependencies": [
+        "core-invariants",
+        "retry-errors"
+      ],
+      "estimated_hours": 8,
+      "status": "completed",
+      "started_at": "2026-10-24T00:57:06.148128+00:00",
+      "completed_at": "2026-10-24T03:16:36Z",
+      "assignee": "implementation-team",
+      "commits": []
+    }
+  ],
+  "metadata": {
+    "source_doc": "/Users/tercelyi/Workspace/corefirst/corefirst-world/docs/apflow-training-integration-findings.md",
+    "created_by": "code-forge",
+    "version": "1.0",
+    "accounting_review": {
+      "source_commit": "f223f47",
+      "status": "passed",
+      "acceptance": {
+        "retry_history": "test_retry_and_late_receipt_keep_original_run_accounting_separate",
+        "cancellation_atomicity": "test_cancel_does_not_finalize_task_before_usage_is_persisted",
+        "late_receipt": "test_missing_terminal_usage_accepts_late_receipt_once",
+        "duplicate_reports": "test_original_final_duplicate_preserves_later_correction",
+        "expired_recovery": "test_acquire_expired_started_legacy_lease_requires_reconciliation",
+        "concurrent_corrections": "test_concurrent_distinct_corrections_keep_usage_and_budget_aligned"
+      },
+      "verification": {
+        "core_coverage": "91.46%, 71 passed, 1 skipped",
+        "storage_supplement": "33 passed",
+        "ruff": "passed",
+        "black": "285 files unchanged",
+        "pyright": "0 errors, 0 warnings",
+        "imports": "132 modules, no circular imports",
+        "deployment_boundary": "No live world wallet, provider side effects or PostgreSQL cluster acceptance performed",
+        "default_suite": "1863 passed, 11 skipped, 34 warnings"
+      },
+      "uncovered_required_behaviors": []
+    },
+    "verification": {
+      "default_suite": "1824 passed, 11 skipped, 34 warnings",
+      "final_governance_and_invocation": "140 passed, 1 skipped",
+      "final_service_subset": "30 passed",
+      "new_core_coverage": "91.07%, 56 passed, 1 skipped",
+      "storage_supplement": "33 passed",
+      "ruff": "passed",
+      "black": "285 files unchanged",
+      "pyright": "0 errors, 0 warnings",
+      "imports": "132 modules, no circular imports",
+      "dependency_check": "No broken requirements found",
+      "deployment_boundary": "No live world, provider billing or PostgreSQL cluster acceptance performed",
+      "final_run_bridge_governance": "348 passed, 1 skipped",
+      "final_storage_and_execution_adjacent": "641 passed, 1 skipped",
+      "commit_hooks": "52 changed files, imports and Ruff passed"
+    },
+    "postgres_world_acceptance": {
+      "source_commit": "a465fe9",
+      "status": "passed",
+      "responsibility_boundary": "apflow owns raw invocation usage, run history, deduplication and delivery acknowledgements; corefirst-world alone owns credits, prices, refunds and wallet transactions",
+      "apflow_production_changes": false,
+      "postgres_server": "PostgreSQL 18.0, disposable randomly named databases",
+      "apflow_native_postgres": "14 passed",
+      "world_native_postgres_wallet": "81 passed across 6 files",
+      "world_cross_service_acceptance": "2 passed, including native wallet regression runner",
+      "world_api_typecheck": "passed",
+      "world_changed_file_eslint": "0 errors, 0 warnings",
+      "world_wallet_test": "apps/api/integration/apflow/test_apflow_wallet_acceptance.py",
+      "world_consumer": "apps/api/src/ledger/apflow-usage.ts",
+      "provider_boundary": "Synthetic usage and explicit test prices; no external model calls or live customer wallets",
+      "apflow_default_suite": "1863 passed, 22 skipped, 34 warnings; PostgreSQL opt-in cases separately passed",
+      "world_full_api_initial": "406 files passed; 2 existing test failures; 4489 passed, 2 failed, 3 skipped",
+      "world_failed_files_after_fixture_fixes": "48 passed, 3 skipped in both complete files",
+      "world_final_coverage_union": "408 files covered: 4491 passed, 3 skipped across full run plus fresh rerun of both repaired test files",
+      "world_baseline_test_fixes": [
+        "roleplay contract test now isolates remote audio storage and speech synthesis",
+        "content-access assertion accepts contract-defined top-level sourceHash while retaining run-private field protection"
+      ],
+      "apflow_static": "Ruff, Black (287 files), Pyright and import graph passed",
+      "world_static": "ESLint zero errors/warnings; TypeScript and joint-test Pyright passed",
+      "completed_at": "2026-10-24T05:24:53.548194+00:00",
+      "world_commits": [
+        "d881ac40",
+        "e9d91d5b"
+      ]
+    },
+    "holistic_review": {
+      "source_commits": {
+        "apflow": "3aa55ea",
+        "world": "e9d91d5b"
+      },
+      "status": "passed",
+      "verified_defects_fixed": 8,
+      "design_verdict": "Approved Run/invocation/immutable-event design retained; World alone owns monetary billing",
+      "fixes": [
+        "remote_whole_run_outcome",
+        "empty_usage_unknown",
+        "engine_scoped_runtime_handles",
+        "admission_update_serialization",
+        "locked_enrollment_snapshot",
+        "task_before_invocation_lock_order",
+        "durable_partial_counter_pricing",
+        "typed_public_validation_errors"
+      ],
+      "verification": {
+        "default_suite": "1892 passed, 27 skipped, 34 warnings; final fresh monolithic run after credential bridge fix",
+        "native_postgres": "19 passed",
+        "storage_supplement": "33 passed",
+        "core_coverage": "91.75%, 68 passed, 1 skipped",
+        "world_joint": "3 passed",
+        "world_native_wallet": "85 passed across 6 files",
+        "apflow_static": "Ruff, Black (288 unchanged), Pyright, import graph, dependency check passed",
+        "world_static": "TypeScript, zero-warning changed-file ESLint and joint Python Ruff/Black/Pyright passed",
+        "first_full_suite": "1883 passed, 27 skipped, 34 warnings before credential acceptance supplement"
+      },
+      "cross_module_review": "No additional verified findings",
+      "acceptance_gate": {
+        "status": "passed",
+        "required_total": 27,
+        "covered": 27,
+        "uncovered_p0": 0,
+        "uncovered_p1": 0,
+        "credential_supplement": "55 passed; actual raw SQL/Run/REST/CLI/Copy/Archive and 8 JSON/SSE rejection cases",
+        "tests_failed": 0,
+        "verification": "Final full 1892 passed; PostgreSQL 19 passed; World joint 3 passed including 85 native wallet cases"
+      },
+      "operational_boundary": "Synthetic usage and disposable native PostgreSQL; no real providers/customer wallets or failover cluster. World consumer/query callable; authenticated transport, polling and pending monitoring remain integration responsibilities.",
+      "world_commit": "5109b6fd",
+      "acceptance_regressions": {
+        "remote_run": "test_remote_polling_prefers_run_outcome_over_completed_root",
+        "unknown_usage": "test_engine_preserves_unknown_usage_and_explicit_zero",
+        "storage_isolation": "test_same_task_id_executes_independently_and_cancels_within_its_database",
+        "admission_update": "test_postgres_run_admission_fences_cached_definition_update",
+        "enrollment_snapshot": "test_postgres_run_enrollment_snapshots_concurrent_descendant_orm_writes",
+        "recovery_receipt": "test_postgres_lease_recovery_and_final_receipt_share_lock_order",
+        "partial_pricing": "test_postgres_world_wallet_resolves_partial_counter_liability",
+        "credential_surfaces": "test_service_credentials_stay_out_of_storage_rest_cli_copy_and_archive",
+        "public_validation": "test_authenticated_service_rejects_inline_credentials_before_persistence"
+      },
+      "completed_at": "2026-10-24T06:10:42.403257+00:00"
+    }
+  },
+  "fixes": [
+    {
+      "bug": "Public schema/error redaction, execution admission, and worker shutdown recovery",
+      "root_cause_level": 1,
+      "root_cause": "Existing generic contracts were bypassed by successful REST outputs, exception diagnostics, direct execution admission, and worker lease deletion before recovery.",
+      "fixed_files": [
+        "src/apflow/api/rest.py",
+        "src/apflow/app.py",
+        "src/apflow/bridge/protocol.py",
+        "src/apflow/bridge/session.py",
+        "src/apflow/core/distributed/lease_manager.py",
+        "src/apflow/core/distributed/worker.py",
+        "src/apflow/core/execution/task_manager.py",
+        "src/apflow/core/storage/sqlalchemy/task_repository.py",
+        "src/apflow/core/utils/credentials.py",
+        "src/apflow/durability/attempts.py",
+        "src/apflow/durability/retry.py",
+        "tests/api/test_rest_adapter.py",
+        "tests/bridge/test_required_modules.py",
+        "tests/core/execution/test_exception_redaction.py",
+        "tests/integration/test_sdk_compatibility.py",
+        "tests/unit/distributed/test_worker.py",
+        "tests/unit/distributed/test_worker_outcomes.py"
+      ],
+      "commits": [],
+      "doc_updates": [],
+      "fixed_at": "2026-10-24T10:32:47.869122+00:00",
+      "verification": {
+        "default_suite": "1939 passed, 26 skipped, 35 warnings in 375.67 seconds; exit 0",
+        "storage_supplement": "33 passed; exit 0",
+        "final_focused_suite": "56 passed; exit 0",
+        "warning_audit": "19 passed; warnings originate in existing event-loop and Python 3.12 SQLite datetime deprecations",
+        "ruff": "passed",
+        "black": "290 files unchanged",
+        "pyright": "0 errors, 0 warnings",
+        "imports": "133 modules, no circular imports",
+        "recovery_helper_statement_coverage": "17/18 statements, 94.4%"
+      },
+      "scope": "Generic schema redaction, credential diagnostics, configured capabilities, Run/invocation recovery, and token fencing; no application-specific scheduling policy or schema migration.",
+      "operational_boundary": "Temporary SQLite and installed MCP/A2A SDKs with synthetic credentials/executors; native PostgreSQL, OS process crashes, and external provider integration were not exercised."
+    }
+  ]
+}
